@@ -34,3 +34,7 @@ outputs/Research/Modern/raw/
 *.so
 .vercel/
 docs/survey-local.js
+
+# 3D print working files
+build/
+*.stl
