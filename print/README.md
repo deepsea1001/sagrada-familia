@@ -1,6 +1,6 @@
 # Print the basilica
 
-[Film](../README.md) · [**Download the model · 3MF, 20 MB**](Sagrada_Familia_1-1050.3mf?raw=true) · [With hidden note hatch · 3MF, 18 MB](Sagrada_Familia_1-1050_hatch.3mf?raw=true) · [Pipeline scripts](../tools/print) · [Source credits](../CREDITS.md)
+[Film](../README.md) · [**Download the model · 3MF, 20 MB**](Sagrada_Familia_1-1050.3mf?raw=true) · [With open nave and doors · 3MF, 18 MB](Sagrada_Familia_1-1050_interior.3mf?raw=true) · [Pipeline scripts](../tools/print) · [Source credits](../CREDITS.md)
 
 | Nativity side | Glory side | Passion and apse |
 |:---:|:---:|:---:|
@@ -31,50 +31,55 @@ Open the 3MF in Bambu Studio. It arrives centred, resting on the bed, at the rig
 
 A test slice in PrusaSlicer 2.7.2 with generic settings (0.2 mm layers, 2 walls, 15 % gyroid, no supports) gave 845 layers and 184 g of PLA. Its time estimate of 23 h reflects conservative generic speeds, not this printer. It shows its general stability advisory for this model (collapsing overhang, thin fragile part, long bridging extrusions). The spires are thin by nature. The overhang figures below are what that advisory refers to.
 
-## Hidden note hatch
+## Open nave and doors that bring out a note
 
-| Underside, lid locked | Cut along the nave, with a 10 × 25 mm scroll |
-|:---:|:---:|
-| [![Underside with the lid locked](preview_hatch_underside.jpg)](preview_hatch_underside.jpg) | [![Cutaway of the chamber](preview_hatch_cutaway.jpg)](preview_hatch_cutaway.jpg) |
+| Doors closed | Doors pulled out, with the note | Cut along the nave | Cut across at arcade height |
+|:---:|:---:|:---:|:---:|
+| [![Doors closed](preview_doors_closed.jpg)](preview_doors_closed.jpg) | [![Doors pulled out](preview_doors_out.jpg)](preview_doors_out.jpg) | [![Section along the nave](preview_nave_section.jpg)](preview_nave_section.jpg) | [![Plan cut of the nave](preview_nave_plan.jpg)](preview_nave_plan.jpg) |
 
-A second version of the model has a chamber under the nave, closed by a twist-lock lid in the underside. Nothing shows from above or from the sides. The lid is orange in the renders only so it can be seen.
+A second version of the model has the main door of the Glory façade open and a nave behind it. A separate piece carries the doors on a tray that slides along the nave floor. A rolled note lies on the tray behind the doors, so pulling the doors out brings the note with them. The tray is orange in the renders only so it can be seen.
 
 | File | What it is |
 |:---|:---|
-| [Sagrada_Familia_1-1050_hatch.3mf](Sagrada_Familia_1-1050_hatch.3mf?raw=true) | The model with the chamber and lid seat cut in. Same outside as the plain model. |
-| [hatch_lid.3mf](hatch_lid.3mf?raw=true) | The lid, 33.6 × 29.4 × 2.6 mm, lying inner face down. |
-| [hatch_fit_test.3mf](hatch_fit_test.3mf?raw=true) | A 46 × 46 × 9 mm coupon of the lid seat, plus a lid. Print this first. |
+| [Sagrada_Familia_1-1050_interior.3mf](Sagrada_Familia_1-1050_interior.3mf?raw=true) | The model with the door open and the nave carved out. |
+| [door_tray.3mf](door_tray.3mf?raw=true) | The doors on their tray, 11 × 57 × 11 mm, lying as it prints. |
+| [interior_test.3mf](interior_test.3mf?raw=true) | The porch, the door and the first two bays, 26 × 30 × 27 mm, open at the top, plus a tray. Print this first. |
 
 | | |
 |:---|:---|
-| Opening | 30 mm round, centred 15 mm towards the Glory façade from the middle of the base |
-| Chamber | 30 mm across just inside the lid, 35 mm above that. 27 mm of headroom over the lid at the centre, under a 45° cone |
-| Note | A strip of paper 25 mm wide, rolled to about 10 mm across, or paper folded to 20 × 20 mm |
-| Lid clearance | 0.3 mm all round. The lid sits 0.2 mm inside the base, so the model stands flat |
+| Door | 6.8 mm wide and 11 mm tall with a pointed top, between the two central porch columns |
+| Central nave | 9.6 mm wide and 55 mm long, ending in a round apse with an altar. The vault is 44 mm above the floor, and 21 mm in the first bay under the façade towers |
+| Aisles | One each side, 11.4 mm wide, vault 23 mm above the floor |
+| Columns | Six free-standing each side, 2.6 mm across, 7 mm apart, carrying pointed arcade arches |
+| Windows | Five each side high in the nave walls, 1.4 mm wide, for light |
+| Note | Rolled to 6 mm across or less, up to 42 mm long. A strip of paper 40 mm wide and about 150 mm long rolls that small |
 
-**Print.** Supports stay off for all three files. The chamber roof and the stop above the lid's lugs are 45° cones, and the lid seat has no flat ceilings. Print the fit test first, with the same filament and settings as the model. It takes well under an hour, and the full model takes about a day. The fit-test file holds two objects. If Bambu Studio asks whether to load it as a single object with multiple parts, answer No. If the lid is tight, scale the lid alone to 99 % in X and Y. If it rattles more than you like, scale it to 101 %.
+**Print.** Supports stay off for all three files. Every ceiling inside is a 45° pointed arch. Print the test piece first, with the same filament and settings as the model. It takes about an hour and shows whether the columns come out clean and whether the tray slides freely between the porch columns. The test file holds two objects. If Bambu Studio asks whether to load it as a single object with multiple parts, answer No. The tray is a five-minute print on its own and can be a different colour.
 
-**Close.** Turn the model over and put the note in. Line the coin slot up with the two engraved arrows and drop the lid in. It settles about 1 mm below the surface and stops there. Turn it a quarter turn clockwise until the slot points at the two dots. When the model is stood upright, the lid drops onto its ledge, behind a 0.4 mm bump on each side.
+**Load.** Lay the rolled note on the tray between the two rails. Slide the tray in through the door until its front bar meets the low wall at the edge of the esplanade. The doors then stand just inside the doorway.
 
-**Open.** Turn the model over and turn the lid anticlockwise with a coin until the slot points at the arrows, then tip it out. While the model stands upright the lid cannot turn back past the bumps unless it is pressed in.
+**Reveal.** Pull the bar. The tray lies loose, with 0.3 to 0.5 mm of clearance, so it also slides out if the model is tipped forward. A dot of removable putty under the bar holds it for wrapping.
 
-The hatch is cut into the finished mesh with exact solid operations, by [9_hatch.py](../tools/print/9_hatch.py). Its position and every clearance are constants at the top of that script.
+The tray is optional. Without it the doorway stands open and the note can lie on the nave floor.
+
+The interior is cut into the finished mesh with exact solid operations, by [9_interior.py](../tools/print/9_interior.py). Every dimension is a constant at the top of that script.
 
 | Check | Result |
 |:---|:---|
-| Model with hatch | 1,604,800 triangles, one watertight body, 347.6 cm³ |
-| Volume removed | 17.1 cm³ |
-| Thinnest wall left around the chamber | 3.5 mm |
-| Lid against seat, in the open and the locked position | no overlap |
-| Lid pressed in 0.7 mm and swept through the quarter turn | no overlap |
-| Lid hanging on its lugs and turned back towards open | stopped by the bumps |
-| Lid pushed straight in, open or locked | stopped after 0.95 mm |
-| Flat ceilings inside the hatch | 2.4 mm² |
+| Model with interior | 1,601,362 triangles, one watertight body, 319.6 cm³ |
+| Volume removed | 45.1 cm³ |
+| Thinnest wall left around the nave and aisles | 1.8 mm at one spot, 2.25 mm or more over 99 % of the surface |
+| Carved space that breaks through to the outside, other than the door and windows | none |
+| Tray seated, against the model | no overlap |
+| Tray pulled straight out 62 mm in 0.5 mm steps, also shifted 0.25 mm to either side | no overlap |
+| Tray pushed further in | stopped by its bar |
+| A 6 × 40 mm roll on the tray, in place and pulled out | no overlap |
+| Mid-air starts and overhangs in the carved region, before and after | unchanged. The same 65 specks from mesh simplification in both, the largest 0.16 mm², and no added overhang |
 | Loads in PrusaSlicer as | 120 × 120 × 169.23 mm, manifold, 1 part |
-| Test slice in PrusaSlicer 2.7.2, generic settings, no supports | 845 layers, 143 cm³ of filament (about 178 g of PLA) |
-| Fit test in the same slicer | 6.9 cm³ of filament, estimated 46 min at generic speeds |
+| Test slice in PrusaSlicer 2.7.2, generic settings, no supports | 845 layers, 147 cm³ of filament (about 183 g of PLA) |
+| Test piece and tray in the same slicer | 6.6 cm³ of filament, estimated 64 min at generic speeds |
 
-These are checks on the geometry. Neither the model nor the hatch has been printed yet, which is the reason for the fit test.
+These are checks on the geometry. Neither the model nor the tray has been printed yet, which is the reason for the test piece.
 
 ## What was changed for printing
 
@@ -116,8 +121,9 @@ python3 ../tools/print/8_overhang_stats.py solid.npz
 python3 ../tools/print/4_mesh.py solid.npz model 1600000
 python3 ../tools/print/5_export.py model_mesh.npz out Sagrada_Familia_1-1050
 python3 ../tools/print/6_render.py model_mesh.npz out/preview
-python3 ../tools/print/9_hatch.py model_mesh.npz out Sagrada_Familia_1-1050
-python3 ../tools/print/10_render_hatch.py out out/hatch
+python3 ../tools/print/9_interior.py model_mesh.npz out Sagrada_Familia_1-1050
+python3 ../tools/print/10_check_interior.py model_mesh.npz out/Sagrada_Familia_1-1050_interior_mesh.npz
+python3 ../tools/print/11_render_interior.py out out/preview
 ```
 
 Step 5 also writes an 80 MB STL, which is not kept in the repository. The base size and every tolerance are constants at the top of [3_solidify.py](../tools/print/3_solidify.py). `SCALE` is set at the top of each script and must be changed in all of them together.
