@@ -51,22 +51,32 @@ print('cut that falls outside the solid, core only (mm3): %.3f'%(core.translate(
 sl=body.slice(F+0.7)^CS.square((12,5)).translate((X0-6,-60))
 pf=min(np.asarray(p)[:,1].min() for p in sl.to_polygons())      # front face of the parapet
 print('parapet front face at y=%.2f'%pf)
-YT=-2.0; SW=2.9; PW=DW-0.3; YP=-47.9; PT=1.4
+YT=-2.0; SW=2.9; PW=DW-0.3; YPB=-46.5            # back of the tray, half-width of its floor, half-width and back face of the door piece
 head=box(-5.5,5.5,pf-0.15-1.6,pf-0.15,F,F+2.2)
-strip=box(-SW,SW,pf-1.0,YT,F,F+1.0)
-plate=prism_y([(-PW,F),(PW,F),(PW,DZ-0.12),(0,DZ-0.12+PW),(-PW,DZ-0.12)],YP,YP+PT)
-plate-=box(-0.2,0.2,YP-0.1,YP+0.35,F+1.0,30)                                    # the line between the two leaves
-for zz in (F+4.2,F+7.6): plate-=box(-PW+0.5,PW-0.5,YP-0.1,YP+0.35,zz,zz+0.4)-box(-0.6,0.6,YP-1,YP+1,0,30)   # panel lines
-rails=both(box(SW-0.8,SW,YP+PT,YT,F+1.0,F+2.0))
+strip=box(-SW,SW,pf-1.0,YPB,F,F+0.6)+box(-SW,SW,YPB-0.01,YT,F,F+1.0)       # thin where it crosses the porch, so less of the door is hidden
+rails=both(box(SW-0.8,SW,YPB,YT,F+1.0,F+2.0))
 back=box(-SW,SW,YT-1.0,YT,F+1.0,F+4.0)
-tray=(head+strip+plate+rails+back).translate((X0,0,0))
+# The doors are the piece of the facade that the doorway removed (door, frame, lintel, tympanum), 0.3 mm smaller all round,
+# so with the tray pushed home the front looks as it did. The relief below is added on top of it.
+plate=prism_y([(-PW,F),(PW,F),(PW,DZ-0.12),(0,DZ-0.12+PW),(-PW,DZ-0.12)],-49.8,YPB).translate((X0,0,0))^body
+XD=-0.30; DL=-2.05; DR=1.45; YD=-48.25; DTOP=11.3     # the door itself in that piece: centre line, edges, face, top (measured)
+YTY=-48.38; XP=-0.30                                  # the tympanum's face and the centre of its stepped triangle
+det=M()
+for k,z in enumerate((8.35,9.15,9.95,10.75)):        # rows of raised dashes on each leaf: the real doors are covered in rows of raised lettering
+    for a,b in ((0,0.60),(0.95,1.45)) if k%2==0 else ((0,0.85),):
+        det+=box(DL+a,DL+b,YD-0.30,YD+0.2,z,z+0.4)+box(DR-b,DR-a,YD-0.30,YD+0.2,z,z+0.4)
+    if k%2: det+=box(XD-0.75,XD-0.3,YD-0.30,YD+0.2,z,z+0.4)+box(XD+0.3,XD+0.75,YD-0.30,YD+0.2,z,z+0.4)
+for k in range(5): det+=box(XP-1.3+0.25*k,XP+1.3-0.25*k,YTY-0.30,YTY+0.2,13.4+0.4*k,13.8+0.4*k+0.01)   # the stepped triangle, which is too shallow in the source to print
+plate=plate+det-box(XD-0.15,XD+0.15,YD-0.6,YD+0.30,F,DTOP)                                           # and the line between the two leaves
+tray=(head+strip+rails+back).translate((X0,0,0))+plate
+tray=max(tray.decompose(),key=lambda p:p.volume())
 print('tray: pieces',len(tray.decompose()),'volume cm3 %.2f'%(tray.volume()/1e3),'size',np.round(np.array(tray.bounding_box()[3:])-np.array(tray.bounding_box()[:3]),2))
 print('tray seated: overlap with model mm3 %.5f   smallest gap mm %.3f'%((tray^out).volume(),tray.min_gap(out,3.0)))
 sweep=[(tray.translate((0,-s,0))^out).volume() for s in np.arange(0.5,62,0.5)]
 print('tray pulled straight out 0.5..62 mm: worst overlap mm3 %.5f'%max(sweep))
 for dx in (-0.25,0.25): print('  same, shifted %+.2f mm sideways: worst overlap mm3 %.5f'%(dx,max((tray.translate((dx,-s,0))^out).volume() for s in np.arange(0,62,1.0))))
 print('  tray pushed 0.3 mm further in: overlap mm3 %.4f (the stop)'%(tray.translate((0,0.3,0))^out).volume())
-scroll=M.cylinder(40,3,3,48).rotate((-90,0,0)).translate((X0,YP+PT+0.5,F+2.0+np.sqrt(9-(SW-0.8)**2)))
+scroll=M.cylinder(40,3,3,48).rotate((-90,0,0)).translate((X0,YPB+0.5,F+2.0+np.sqrt(9-(SW-0.8)**2)))
 print('6 mm scroll, 40 mm long, on the tray: overlap with tray %.4f, with model %.4f mm3; pulled out: worst %.4f'%((scroll^tray).volume(),(scroll^out).volume(),max((scroll.translate((0,-s,0))^out).volume() for s in np.arange(0,62,1.0))))
 def arr(mf): mesh=mf.to_mesh(); return np.asarray(mesh.vert_properties)[:,:3].astype(np.float64),np.asarray(mesh.tri_verts).astype(np.int64)
 def write3mf(path,objs,title):

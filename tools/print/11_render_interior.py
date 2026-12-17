@@ -28,7 +28,7 @@ def shoot(name,objs,loc,tgt,lens,sun=(0.35,0.1,-0.5),energy=2.0,world=0.6):
     sc.render.filepath=f'{sys.argv[2]}_{name}.jpg'; bpy.ops.render.render(write_still=True)
     for o in obs: bpy.data.objects.remove(o)
 out=lambda m,s: m.translate((0,-s,0))
-shoot('doors_closed',[(body,stone),(tray,bronze)],(12,-108,22),(0,-48,13),75)
+shoot('doors_closed',[(body,stone),(tray,bronze)],(10,-104,21),(-0.25,-49,12.5),105)
 shoot('doors_out',[(body,stone),(out(tray,14),bronze),(out(scroll,14),paper)],(14,-110,24),(0,-48,12),75)
 shoot('nave_section',[(body.trim_by_plane((-1,0,0),-X0),stone),(tray,bronze),(scroll,paper)],(150,-20,45),(0,-20,24),50)
 shoot('nave_plan',[(body.trim_by_plane((0,0,-1),-21.0),stone)],(20,-75,150),(0,-22,8),60)

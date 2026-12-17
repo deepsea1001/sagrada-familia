@@ -39,6 +39,8 @@ A test slice in PrusaSlicer 2.7.2 with generic settings (0.2 mm layers, 2 walls,
 
 A second version of the model has the main door of the Glory façade open and a nave behind it. A separate piece carries the doors on a tray that slides along the nave floor. A rolled note lies on the tray behind the doors, so pulling the doors out brings the note with them. The tray is orange in the renders only so it can be seen.
 
+The door piece is the part of the façade that the doorway removed, 0.3 mm smaller all round. With the tray pushed home, the door, its frame, the lintel and the tympanum look as they do in the plain model. Two things are added on top. The leaves carry rows of raised dashes, standing in for the raised lettering that covers the real bronze doors. The stepped triangle in the tympanum is deepened to 0.3 mm, because the source relief is too shallow to print. These features are 0.3 to 0.5 mm in size, so on a 0.4 mm nozzle they print as texture, not as crisp shapes. 0.12 mm layers sharpen them.
+
 | File | What it is |
 |:---|:---|
 | [Sagrada_Familia_1-1050_interior.3mf](Sagrada_Familia_1-1050_interior.3mf?raw=true) | The model with the door open and the nave carved out. |
@@ -54,9 +56,9 @@ A second version of the model has the main door of the Glory façade open and a 
 | Windows | Five each side high in the nave walls, 1.4 mm wide, for light |
 | Note | Rolled to 6 mm across or less, up to 42 mm long. A strip of paper 40 mm wide and about 150 mm long rolls that small |
 
-**Print.** Supports stay off for all three files. Every ceiling inside is a 45° pointed arch. Print the test piece first, with the same filament and settings as the model. It takes about an hour and shows whether the columns come out clean and whether the tray slides freely between the porch columns. The test file holds two objects. If Bambu Studio asks whether to load it as a single object with multiple parts, answer No. The tray is a five-minute print on its own and can be a different colour.
+**Print.** Supports stay off for all three files. Every ceiling inside is a 45° pointed arch. Print the test piece first, with the same filament and settings as the model. It takes about an hour and shows whether the columns come out clean and whether the tray slides freely between the porch columns. The test file holds two objects. If Bambu Studio asks whether to load it as a single object with multiple parts, answer No. The tray is a six-minute print on its own and can be a different colour.
 
-**Load.** Lay the rolled note on the tray between the two rails. Slide the tray in through the door until its front bar meets the low wall at the edge of the esplanade. The doors then stand just inside the doorway.
+**Load.** Lay the rolled note on the tray between the two rails. Slide the tray in through the door until its front bar meets the low wall at the edge of the esplanade. The doors then fill the doorway, level with the façade around them.
 
 **Reveal.** Pull the bar. The tray lies loose, with 0.3 to 0.5 mm of clearance, so it also slides out if the model is tipped forward. A dot of removable putty under the bar holds it for wrapping.
 
@@ -77,7 +79,7 @@ The interior is cut into the finished mesh with exact solid operations, by [9_in
 | Mid-air starts and overhangs in the carved region, before and after | unchanged. The same 65 specks from mesh simplification in both, the largest 0.16 mm², and no added overhang |
 | Loads in PrusaSlicer as | 120 × 120 × 169.23 mm, manifold, 1 part |
 | Test slice in PrusaSlicer 2.7.2, generic settings, no supports | 845 layers, 147 cm³ of filament (about 183 g of PLA) |
-| Test piece and tray in the same slicer | 6.6 cm³ of filament, estimated 64 min at generic speeds |
+| Test piece and tray in the same slicer | 6.7 cm³ of filament, estimated 64 min at generic speeds |
 
 These are checks on the geometry. Neither the model nor the tray has been printed yet, which is the reason for the test piece.
 
