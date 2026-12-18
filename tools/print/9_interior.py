@@ -14,6 +14,8 @@ PITCH=7.0; NBAY=7        # arcade bays, counted from the front wall
 COL_R=1.3; ZARC=18.0     # column radius, springing of the arcade arches
 DW=3.4; DZ=15.2          # door: half-width, top of its straight sides (pointed above)
 WIN_W=0.7; WZ0=43.5; WZ1=47.0; WIN_X=8.3; WINS=(1,2,3,4,5)   # clerestory windows: half-width, sill, top of straight sides, how far out they cut, which bays
+CROP=(-51.5,-58.9,44.3,58.0)                      # the base trimmed to the building: x0, y0, x1, y1
+SCHOOL=(-60.0,-39.5,-47.5,-18.0); GROUND=4.375    # the separate school building, taken off down to the podium it stands on
 YA=YF+PITCH*NBAY
 def tf(m,rows,t=(0,0,0)): return m.transform(np.c_[np.array(rows,float),np.array(t,float)])
 def prism_y(poly,y0,y1):   # poly in (x,z), extruded from y0 to y1
@@ -42,10 +44,13 @@ tool=(core+door+path+both(wins)).translate((X0,0,0))
 d=np.load(sys.argv[1]); body=M(m3.Mesh(np.ascontiguousarray(d['v'],np.float32),np.ascontiguousarray(d['t'],np.uint32)))
 assert body.status()==m3.Error.NoError, body.status()
 out=body-tool
+full=out.volume()
+out=(out^box(CROP[0],CROP[2],CROP[1],CROP[3],-1,400))-box(SCHOOL[0],SCHOOL[2],SCHOOL[1],SCHOOL[3],GROUND,40)
 parts=out.decompose(); vols=sorted([p.volume() for p in parts],reverse=True)
 print('body tris',body.num_tri(),'-> with interior',out.num_tri(),'pieces',len(parts),'(volumes mm3 of the smaller ones:',[round(v,3) for v in vols[1:6]],')')
 if len(parts)>1: out=max(parts,key=lambda p:p.volume())
-print('volume cm3 %.2f -> %.2f   removed %.2f'%(body.volume()/1e3,out.volume()/1e3,(body.volume()-out.volume())/1e3))
+print('volume cm3 %.2f -> carved %.2f (removed %.2f) -> base trimmed and school removed %.2f (removed %.2f)'%(body.volume()/1e3,full/1e3,(body.volume()-full)/1e3,out.volume()/1e3,(full-out.volume())/1e3))
+ob=out.bounding_box(); print('size mm',np.round(np.array(ob[3:])-np.array(ob[:3]),2))
 print('cut that falls outside the solid, core only (mm3): %.3f'%(core.translate((X0,0,0))-body).volume())
 # --- the door tray (drawn in place) ---
 sl=body.slice(F+0.7)^CS.square((12,5)).translate((X0-6,-60))
@@ -100,7 +105,7 @@ tb=test.bounding_box(); test=test.translate((-(tb[0]+tb[3])/2,-(tb[1]+tb[4])/2,0
 o=sys.argv[2]; n=sys.argv[3]; os.makedirs(o,exist_ok=True)
 for nm,mf in ((n+'_interior',out),('tray_inplace',tray),('interior_cut',tool),('scroll_inplace',scroll)):
     v,t=arr(mf); np.savez(f'{o}/{nm}_mesh.npz',v=v.astype(np.float32),t=t.astype(np.int32))
-write3mf(f'{o}/{n}_interior.3mf',[(n+'_interior',arr(out))],'Sagrada Familia 1:1050 with an open nave')
+write3mf(f'{o}/{n}_interior.3mf',[(n+'_interior',arr(out.translate((-(ob[0]+ob[3])/2,-(ob[1]+ob[4])/2,0))))],'Sagrada Familia 1:1050 with an open nave')   # centred for the slicer
 write3mf(f'{o}/door_tray.3mf',[('door_tray',arr(flat))],'Door tray')
 write3mf(f'{o}/interior_test.3mf',[('door_and_nave_test',arr(test.translate((0,-12,0)))),('door_tray',arr(flat.rotate((0,0,90)).translate((0,22,0))))],'Door and nave test')
 print('test piece',np.round(np.array(test.bounding_box()[3:])-np.array(test.bounding_box()[:3]),2),'pieces',len(test.decompose()))

@@ -37,15 +37,17 @@ A test slice in PrusaSlicer 2.7.2 with generic settings (0.2 mm layers, 2 walls,
 |:---:|:---:|:---:|:---:|
 | [![Doors closed](preview_doors_closed.jpg)](preview_doors_closed.jpg) | [![Doors pulled out](preview_doors_out.jpg)](preview_doors_out.jpg) | [![Section along the nave](preview_nave_section.jpg)](preview_nave_section.jpg) | [![Plan cut of the nave](preview_nave_plan.jpg)](preview_nave_plan.jpg) |
 
-A second version of the model has the main door of the Glory façade open and a nave behind it. A separate piece carries the doors on a tray that slides along the nave floor. A rolled note lies on the tray behind the doors, so pulling the doors out brings the note with them. The tray is orange in the renders only so it can be seen.
+[![The model with the trimmed base](preview_trimmed_base.jpg)](preview_trimmed_base.jpg)
+
+A second version of the model has the main door of the Glory façade open and a nave behind it. Its base is trimmed to the building, 95.8 × 116.9 mm in place of 120 × 120 mm, and the school, which stands apart at the Passion side, is taken off so that the podium is flat there. A separate piece carries the doors on a tray that slides along the nave floor. A rolled note lies on the tray behind the doors, so pulling the doors out brings the note with them. The tray is orange in the renders only so it can be seen.
 
 The door piece is the part of the façade that the doorway removed, made a tight sliding fit: 0.10 mm clear of the doorway at each side and 0.15 mm under the pointed top. Printed parts vary by about that much, so expect to sand its edges lightly, or to scale the tray a per cent or two in X if it comes out loose. Its foot is relieved by 0.2 mm where the first layers spread on the bed. With the tray pushed home, the door, its frame, the lintel and the tympanum look as they do in the plain model. Two things are added on top. The leaves carry rows of raised dashes, standing in for the raised lettering that covers the real bronze doors. The stepped triangle in the tympanum is deepened to 0.3 mm, because the source relief is too shallow to print. These features are 0.3 to 0.5 mm in size, so on a 0.4 mm nozzle they print as texture, not as crisp shapes. 0.12 mm layers sharpen them.
 
 | File | What it is |
 |:---|:---|
-| [Sagrada_Familia_1-1050_interior.3mf](Sagrada_Familia_1-1050_interior.3mf?raw=true) | The model with the door open and the nave carved out. |
+| [Sagrada_Familia_1-1050_interior.3mf](Sagrada_Familia_1-1050_interior.3mf?raw=true) | The model with the door open, the nave carved out and the base trimmed, 95.8 × 116.9 × 169.2 mm. |
 | [door_tray.3mf](door_tray.3mf?raw=true) | The doors on their tray, 11 × 57 × 11 mm, lying as it prints. |
-| [interior_test.3mf](interior_test.3mf?raw=true) | The porch, the door and the first two bays, 26 × 30 × 27 mm, open at the top, plus a tray. Print this first. |
+| [interior_test.3mf](interior_test.3mf?raw=true) | The porch, the door and the first two bays, 26 × 29 × 27 mm, open at the top, plus a tray. Print this first. |
 
 | | |
 |:---|:---|
@@ -58,7 +60,7 @@ The door piece is the part of the façade that the doorway removed, made a tight
 
 **Print.** Supports stay off for all three files. Every ceiling inside is a 45° pointed arch. Print the test piece first, with the same filament and settings as the model. It takes about an hour and shows whether the columns come out clean and whether the tray slides freely between the porch columns. The test file holds two objects. If Bambu Studio asks whether to load it as a single object with multiple parts, answer No. The tray is a six-minute print on its own and can be a different colour.
 
-**Load.** Lay the rolled note on the tray between the two rails. Slide the tray in through the door until its front bar meets the low wall at the edge of the esplanade. The doors then fill the doorway, level with the façade around them.
+**Load.** Lay the rolled note on the tray between the two rails. Slide the tray in through the door until its front bar meets the low wall at the edge of the esplanade. The bar then stands 0.35 mm proud of the front edge of the trimmed base. The doors then fill the doorway, level with the façade around them.
 
 **Reveal.** Pull the bar. If the door piece ends up a little loose in the doorway, the tray can slide out when the model is tipped forward, and a dot of removable putty under the bar holds it for wrapping.
 
@@ -68,8 +70,11 @@ The interior is cut into the finished mesh with exact solid operations, by [9_in
 
 | Check | Result |
 |:---|:---|
-| Model with interior | 1,601,362 triangles, one watertight body, 319.6 cm³ |
-| Volume removed | 45.1 cm³ |
+| Model with interior | 1,584,646 triangles, one watertight body, 307.6 cm³ |
+| Volume removed for the nave | 45.1 cm³ |
+| Volume removed by trimming the base and taking off the school | 12.0 cm³ |
+| Trim planes | pass through street and podium only, at most 4.5 mm high. The flight of steps at the Passion façade is kept whole |
+| Where the school stood | flat podium at 4.375 mm |
 | Thinnest wall left around the nave and aisles | 1.8 mm at one spot, 2.25 mm or more over 99 % of the surface |
 | Carved space that breaks through to the outside, other than the door and windows | none |
 | Tray seated, against the model | no overlap |
@@ -78,9 +83,9 @@ The interior is cut into the finished mesh with exact solid operations, by [9_in
 | Tray pushed further in | stopped by its bar |
 | A 6 × 40 mm roll on the tray, in place and pulled out | no overlap |
 | Mid-air starts and overhangs in the carved region, before and after | unchanged. The same 65 specks from mesh simplification in both, the largest 0.16 mm², and no added overhang |
-| Loads in PrusaSlicer as | 120 × 120 × 169.23 mm, manifold, 1 part |
-| Test slice in PrusaSlicer 2.7.2, generic settings, no supports | 845 layers, 147 cm³ of filament (about 183 g of PLA) |
-| Test piece and tray in the same slicer | 6.7 cm³ of filament, estimated 64 min at generic speeds |
+| Loads in PrusaSlicer as | 95.8 × 116.9 × 169.23 mm, manifold, 1 part |
+| Test slice in PrusaSlicer 2.7.2, generic settings, no supports | 845 layers, 141 cm³ of filament (about 175 g of PLA), estimated 21 h 56 min. With the full 120 mm base it was 147 cm³ and 22 h 42 min |
+| Test piece and tray in the same slicer | 6.6 cm³ of filament, estimated 64 min at generic speeds |
 
 These are checks on the geometry. Neither the model nor the tray has been printed yet, which is the reason for the test piece.
 
