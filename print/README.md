@@ -39,7 +39,7 @@ A test slice in PrusaSlicer 2.7.2 with generic settings (0.2 mm layers, 2 walls,
 
 A second version of the model has the main door of the Glory façade open and a nave behind it. A separate piece carries the doors on a tray that slides along the nave floor. A rolled note lies on the tray behind the doors, so pulling the doors out brings the note with them. The tray is orange in the renders only so it can be seen.
 
-The door piece is the part of the façade that the doorway removed, 0.3 mm smaller all round. With the tray pushed home, the door, its frame, the lintel and the tympanum look as they do in the plain model. Two things are added on top. The leaves carry rows of raised dashes, standing in for the raised lettering that covers the real bronze doors. The stepped triangle in the tympanum is deepened to 0.3 mm, because the source relief is too shallow to print. These features are 0.3 to 0.5 mm in size, so on a 0.4 mm nozzle they print as texture, not as crisp shapes. 0.12 mm layers sharpen them.
+The door piece is the part of the façade that the doorway removed, made a tight sliding fit: 0.10 mm clear of the doorway at each side and 0.15 mm under the pointed top. Printed parts vary by about that much, so expect to sand its edges lightly, or to scale the tray a per cent or two in X if it comes out loose. Its foot is relieved by 0.2 mm where the first layers spread on the bed. With the tray pushed home, the door, its frame, the lintel and the tympanum look as they do in the plain model. Two things are added on top. The leaves carry rows of raised dashes, standing in for the raised lettering that covers the real bronze doors. The stepped triangle in the tympanum is deepened to 0.3 mm, because the source relief is too shallow to print. These features are 0.3 to 0.5 mm in size, so on a 0.4 mm nozzle they print as texture, not as crisp shapes. 0.12 mm layers sharpen them.
 
 | File | What it is |
 |:---|:---|
@@ -60,7 +60,7 @@ The door piece is the part of the façade that the doorway removed, 0.3 mm small
 
 **Load.** Lay the rolled note on the tray between the two rails. Slide the tray in through the door until its front bar meets the low wall at the edge of the esplanade. The doors then fill the doorway, level with the façade around them.
 
-**Reveal.** Pull the bar. The tray lies loose, with 0.3 to 0.5 mm of clearance, so it also slides out if the model is tipped forward. A dot of removable putty under the bar holds it for wrapping.
+**Reveal.** Pull the bar. If the door piece ends up a little loose in the doorway, the tray can slide out when the model is tipped forward, and a dot of removable putty under the bar holds it for wrapping.
 
 The tray is optional. Without it the doorway stands open and the note can lie on the nave floor.
 
@@ -73,7 +73,8 @@ The interior is cut into the finished mesh with exact solid operations, by [9_in
 | Thinnest wall left around the nave and aisles | 1.8 mm at one spot, 2.25 mm or more over 99 % of the surface |
 | Carved space that breaks through to the outside, other than the door and windows | none |
 | Tray seated, against the model | no overlap |
-| Tray pulled straight out 62 mm in 0.5 mm steps, also shifted 0.25 mm to either side | no overlap |
+| Tray pulled straight out 62 mm in 0.5 mm steps, also shifted 0.08 mm to either side | no overlap |
+| Door piece in the doorway, measured | 0.10 mm clear each side, 0.15 mm under the top. Overlaps when shifted 0.11 mm sideways |
 | Tray pushed further in | stopped by its bar |
 | A 6 × 40 mm roll on the tray, in place and pulled out | no overlap |
 | Mid-air starts and overhangs in the carved region, before and after | unchanged. The same 65 specks from mesh simplification in both, the largest 0.16 mm², and no added overhang |
